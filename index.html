@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاسبه امتیاز مهاجرت نیروی ماهر به استرالیا | Aus_Plus</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(0, 82, 204, 0.14), transparent 28%),
+                radial-gradient(circle at 88% 92%, rgba(204, 82, 0, 0.10), transparent 30%),
+                linear-gradient(135deg, #eef6fb 0%, #f8fbfd 48%, #edf5fa 100%);
+            color: #333;
+            padding: 20px;
+            direction: rtl;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "✦   AUSTRALIA   ✦";
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(0, 82, 204, 0.055);
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 8vw, 100px);
+            font-weight: bold;
+            letter-spacing: 0.14em;
+            transform: rotate(-18deg);
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.26;
+            background:
+                radial-gradient(circle at 15% 22%, #ffffff 0 2px, transparent 3px),
+                radial-gradient(circle at 82% 18%, #ffffff 0 2px, transparent 3px),
+                radial-gradient(circle at 78% 78%, #ffffff 0 1px, transparent 2px),
+                linear-gradient(145deg, transparent 0 42%, rgba(205, 35, 48, 0.12) 42.2% 42.7%, transparent 42.9% 100%);
+            background-size: 180px 180px, 230px 230px, 150px 150px, 100% 100%;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: #0052cc;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #0052cc;
+        }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            background-color: #0052cc;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #003d99;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e6f7ff;
+            border: 2px solid #91d5ff;
+            border-radius: 6px;
+            text-align: center;
+        }
+        #result h2 {
+            margin-top: 0;
+            color: #0052cc;
+        }
+        #total-score {
+            font-size: 3em;
+            font-weight: bold;
+            color: #00a85a;
+        }
+        .visa-scores {
+            margin-top: 18px;
+            text-align: right;
+        }
+        .visa-score-row {
+            padding: 12px 8px;
+            border-bottom: 1px solid #b7dff2;
+            color: #174a68;
+            font-size: 1.08em;
+            line-height: 1.9;
+        }
+        .visa-score-row:last-child {
+            border-bottom: none;
+        }
+        .visa-score-row strong {
+            color: #0052cc;
+            font-size: 1.08em;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .footer span {
+            font-weight: bold;
+            color: #0052cc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>محاسبه امتیاز مهاجرت نیروی ماهر به استرالیا (Skilled Migration Points)</h1>
+
+    <div class="section">
+        <label for="age">سن متقاضی:</label>
+        <select id="age">
+            <option value="0">انتخاب کنید</option>
+            <option value="0">زیر ۱۸ یا بالای ۴۵</option>
+            <option value="25">۱۸ - ۲۴ سال (۲۵ امتیاز)</option>
+            <option value="30">۲۵ - ۳۲ سال (۳۰ امتیاز)</option>
+            <option value="25">۳۳ - ۳۹ سال (۲۵ امتیاز)</option>
+            <option value="15">۴۰ - ۴۴ سال (۱۵ امتیاز)</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label for="english">سطح زبان انگلیسی (آیلتس یا معادل آن):</label>
+        <select id="english">
+            <option value="0">انتخاب کنید</option>
+            <option value="0">Competent (نمره ۶ در هر ۴ مهارت)</option>
+            <option value="10">Proficient (نمره ۷ در هر ۴ مهارت - ۱۰ امتیاز)</option>
+            <option value="20">Superior (نمره ۸ در هر ۴ مهارت - ۲۰ امتیاز)</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label for="naati">زبان جامعه (NAATI):</label>
+        <select id="naati">
+            <option value="0">فاقد مدرک معتبر NAATI (۰ امتیاز)</option>
+            <option value="5">دارای مدرک معتبر زبان جامعه/NAATI (۵ امتیاز)</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label for="qualification">بالاترین مدرک تحصیلی:</label>
+        <select id="qualification">
+            <option value="0">انتخاب کنید</option>
+            <option value="10">مدرک فنی (Trade Qualification) یا دیپلم — ۱۰ امتیاز</option>
+            <option value="15">مدرک کارشناسی (لیسانس) یا کارشناسی ارشد — ۱۵ امتیاز</option>
+            <option value="20">مدرک دکترا — ۲۰ امتیاز</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <label for="experience">تجربه کاری مرتبط (خارج از استرالیا در ۱۰ سال اخیر):</label>
+        <select id="experience">
+            <option value="0">انتخاب کنید</option>
+            <option value="0">کمتر از ۳ سال</option>
+            <option value="5">۳ تا ۵ سال (۵ امتیاز)</option>
+            <option value="10">۵ تا ۸ سال (۱۰ امتیاز)</option>
+            <option value="15">۸ سال و بیشتر (۱۵ امتیاز)</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h3>امتیازات وضعیت تأهل و همسر (Partner and Marital Status)</h3>
+        <label for="marital-status">وضعیت تأهل شما:</label>
+        <select id="marital-status">
+            <option value="0">انتخاب کنید</option>
+            <option value="10">مجرد هستم (۱۰ امتیاز)</option>
+            <option value="10">متأهل - همسر متقاضی اخذ همین ویزا باشد و صلاحیت سن، زبان و سابقه کار را داشته باشد (۱۰ امتیاز)</option>
+            <option value="5">متأهل - همسر متقاضی اخذ همین ویزا باشد و دانش زبان در لول Competent داشته باشد (۵ امتیاز)</option>
+            <option value="0">متأهل - همسر من متقاضی ویزا نیست یا واجد شرایط بالا نیست.</option>
+        </select>
+    </div>
+
+    <button onclick="calculatePoints()">محاسبه امتیاز نهایی</button>
+
+    <div id="result">
+        <h2>امتیاز کل شما: <span style="font-size: 0.7em; color: #888;">(محاسبه توسط Aus_Plus)</span></h2>
+        <div id="total-score">۰</div>
+        <div id="visa-491-score" class="visa-scores">
+            <div class="visa-score-row"><strong>ویزای ۱۸۹ (مستقل ماهر):</strong> امتیاز پایه شما</div>
+            <div class="visa-score-row"><strong>ویزای ۱۹۰ (اسپانسر ایالتی):</strong> امتیاز پایه + ۵ امتیاز</div>
+            <div class="visa-score-row"><strong>ویزای ۴۹۱ (اسپانسر منطقه‌ای):</strong> امتیاز پایه + ۱۵ امتیاز</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        طراحی و توسعه توسط <span>Aus_Plus</span>
+    </div>
+
+</div>
+
+<script>
+    function calculatePoints() {
+        // دریافت مقادیر از فرم
+        const agePoints = parseInt(document.getElementById('age').value);
+        const englishPoints = parseInt(document.getElementById('english').value);
+        const naatiPoints = parseInt(document.getElementById('naati').value);
+        const qualificationPoints = parseInt(document.getElementById('qualification').value);
+        const experiencePoints = parseInt(document.getElementById('experience').value);
+        const maritalStatusPoints = parseInt(document.getElementById('marital-status').value);
+
+        // محاسبه امتیاز پایه؛ مدرک معتبر NAATI پنج امتیاز اضافه می‌کند.
+        let totalPoints = agePoints + englishPoints + naatiPoints + qualificationPoints + experiencePoints + maritalStatusPoints;
+
+        // نمایش امتیاز کل
+        document.getElementById('total-score').innerText = totalPoints;
+
+        const total190 = totalPoints + 5;
+        const total491 = totalPoints + 15;
+
+        document.getElementById('visa-491-score').innerHTML = `
+            <div class="visa-score-row"><strong>ویزای ۱۸۹ (مستقل ماهر):</strong> ${totalPoints} امتیاز</div>
+            <div class="visa-score-row"><strong>ویزای ۱۹۰ (اسپانسر ایالتی):</strong> ${total190} امتیاز <span>(۵ امتیاز اضافه)</span></div>
+            <div class="visa-score-row"><strong>ویزای ۴۹۱ (اسپانسر منطقه‌ای):</strong> ${total491} امتیاز <span>(۱۵ امتیاز اضافه)</span></div>
+        `;
+
+        // نمایش پیام راهنما (اختیاری)
+        if (totalPoints < 65) {
+            alert("امتیاز شما کمتر از حداقل ۶۵ است. لطفا گزینه‌های افزایش امتیاز را بررسی کنید.");
+        } else if (totalPoints >= 85) {
+            alert("امتیاز شما بسیار رقابتی است. شانس بالایی برای دعوت‌نامه دارید.");
+        } else if (totalPoints >= 65) {
+            alert("امتیاز شما قابل قبول است. رقابت برای دریافت دعوت‌نامه در این بازه بالاست.");
+        }
+    }
+</script>
+
+</body>
+</html>

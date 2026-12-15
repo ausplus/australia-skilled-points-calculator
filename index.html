@@ -17,7 +17,6 @@
             position: relative;
             min-height: 100vh;
         }
-
         body::before {
             content: "✦   AUSTRALIA   ✦";
             position: fixed;
@@ -35,7 +34,6 @@
             z-index: 0;
             white-space: nowrap;
         }
-
         body::after {
             content: "";
             position: fixed;
@@ -67,6 +65,7 @@
             padding-bottom: 10px;
             margin-bottom: 20px;
         }
+        h3 { color: #174a68; margin-top: 0; }
         .section {
             margin-bottom: 25px;
             border: 1px solid #ddd;
@@ -74,6 +73,32 @@
             border-radius: 6px;
             background-color: #f9f9f9;
         }
+        .notice {
+            background: #fff8e6;
+            border: 1px solid #f2c94c;
+            color: #6b5200;
+            border-radius: 6px;
+            padding: 12px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .small-note { font-size: 0.88em; color: #666; line-height: 1.8; }
+        .occupation-links {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .occupation-links a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 5px;
+            background: #e6f7ff;
+            color: #0052cc;
+            font-weight: bold;
+            text-decoration: none;
+            border: 1px solid #91d5ff;
+        }
+        .occupation-links a:hover { background: #d4efff; }
         label {
             display: block;
             margin-bottom: 8px;
@@ -100,9 +125,7 @@
             width: 100%;
             transition: background-color 0.3s ease;
         }
-        button:hover {
-            background-color: #003d99;
-        }
+        button:hover { background-color: #003d99; }
         #result {
             margin-top: 30px;
             padding: 20px;
@@ -111,19 +134,9 @@
             border-radius: 6px;
             text-align: center;
         }
-        #result h2 {
-            margin-top: 0;
-            color: #0052cc;
-        }
-        #total-score {
-            font-size: 3em;
-            font-weight: bold;
-            color: #00a85a;
-        }
-        .visa-scores {
-            margin-top: 18px;
-            text-align: right;
-        }
+        #result h2 { margin-top: 0; color: #0052cc; }
+        #total-score { font-size: 3em; font-weight: bold; color: #00a85a; }
+        .visa-scores { margin-top: 18px; text-align: right; }
         .visa-score-row {
             padding: 12px 8px;
             border-bottom: 1px solid #b7dff2;
@@ -131,13 +144,8 @@
             font-size: 1.08em;
             line-height: 1.9;
         }
-        .visa-score-row:last-child {
-            border-bottom: none;
-        }
-        .visa-score-row strong {
-            color: #0052cc;
-            font-size: 1.08em;
-        }
+        .visa-score-row:last-child { border-bottom: none; }
+        .visa-score-row strong { color: #0052cc; font-size: 1.08em; }
         .footer {
             text-align: center;
             margin-top: 40px;
@@ -146,78 +154,121 @@
             font-size: 0.9em;
             color: #666;
         }
-        .footer span {
-            font-weight: bold;
-            color: #0052cc;
-        }
+        .footer span { font-weight: bold; color: #0052cc; }
     </style>
 </head>
 <body>
-
 <div class="container">
-    <h1>محاسبه امتیاز مهاجرت نیروی ماهر به استرالیا (Skilled Migration Points)</h1>
+    <h1>محاسبه امتیاز مهاجرت نیروی ماهر به استرالیا</h1>
 
     <div class="section">
-        <label for="age">سن متقاضی:</label>
+        <label for="age">سن متقاضی در زمان دعوت:</label>
         <select id="age">
-            <option value="0">انتخاب کنید</option>
-            <option value="0">زیر ۱۸ یا بالای ۴۵</option>
-            <option value="25">۱۸ - ۲۴ سال (۲۵ امتیاز)</option>
-            <option value="30">۲۵ - ۳۲ سال (۳۰ امتیاز)</option>
-            <option value="25">۳۳ - ۳۹ سال (۲۵ امتیاز)</option>
-            <option value="15">۴۰ - ۴۴ سال (۱۵ امتیاز)</option>
+            <option value="0">۴۴ سال — ۰ امتیاز</option>
+            <option value="35">۱۸ تا ۲۰ سال — ۳۵ امتیاز</option>
+            <option value="40">۲۱ تا ۲۹ سال — ۴۰ امتیاز</option>
+            <option value="32">۳۰ تا ۳۳ سال — ۳۲ امتیاز</option>
+            <option value="24">۳۴ تا ۳۶ سال — ۲۴ امتیاز</option>
+            <option value="16">۳۷ تا ۳۹ سال — ۱۶ امتیاز</option>
+            <option value="8">۴۰ تا ۴۱ سال — ۸ امتیاز</option>
+            <option value="4">۴۲ تا ۴۳ سال — ۴ امتیاز</option>
         </select>
     </div>
 
     <div class="section">
-        <label for="english">سطح زبان انگلیسی (آیلتس یا معادل آن):</label>
+        <label for="english">سطح زبان انگلیسی:</label>
         <select id="english">
-            <option value="0">انتخاب کنید</option>
-            <option value="0">Competent (نمره ۶ در هر ۴ مهارت)</option>
-            <option value="10">Proficient (نمره ۷ در هر ۴ مهارت - ۱۰ امتیاز)</option>
-            <option value="20">Superior (نمره ۸ در هر ۴ مهارت - ۲۰ امتیاز)</option>
+            <option value="0">Competent — ۰ امتیاز</option>
+            <option value="20">Proficient — ۲۰ امتیاز</option>
+            <option value="40">Superior — ۴۰ امتیاز</option>
         </select>
     </div>
 
     <div class="section">
         <label for="naati">زبان جامعه (NAATI):</label>
         <select id="naati">
-            <option value="0">فاقد مدرک معتبر NAATI (۰ امتیاز)</option>
-            <option value="5">دارای مدرک معتبر زبان جامعه/NAATI (۵ امتیاز)</option>
+            <option value="0">فاقد مدرک معتبر — ۰ امتیاز</option>
+            <option value="5">دارای مدرک معتبر — ۵ امتیاز</option>
         </select>
     </div>
 
     <div class="section">
-        <label for="qualification">بالاترین مدرک تحصیلی:</label>
+        <label for="qualification">بالاترین مدرک یا صلاحیت تحصیلی:</label>
         <select id="qualification">
             <option value="0">انتخاب کنید</option>
-            <option value="10">مدرک فنی (Trade Qualification) یا دیپلم — ۱۰ امتیاز</option>
-            <option value="15">مدرک کارشناسی (لیسانس) یا کارشناسی ارشد — ۱۵ امتیاز</option>
-            <option value="20">مدرک دکترا — ۲۰ امتیاز</option>
+            <option value="10">مدرک فنی استرالیایی — ۱۰ امتیاز</option>
+            <option value="10">دیپلم یا دیپلم پیشرفته استرالیایی — ۱۰ امتیاز</option>
+            <option value="20">مدرک کارشناسی یا کارشناسی ارشد — ۲۰ امتیاز</option>
+            <option value="50">مدرک دکترا — ۵۰ امتیاز</option>
+            <option value="10">صلاحیت یا جایزه تأییدشده توسط مرجع ارزیابی شغل — ۱۰ امتیاز</option>
         </select>
     </div>
 
     <div class="section">
-        <label for="experience">تجربه کاری مرتبط (خارج از استرالیا در ۱۰ سال اخیر):</label>
-        <select id="experience">
-            <option value="0">انتخاب کنید</option>
-            <option value="0">کمتر از ۳ سال</option>
-            <option value="5">۳ تا ۵ سال (۵ امتیاز)</option>
-            <option value="10">۵ تا ۸ سال (۱۰ امتیاز)</option>
-            <option value="15">۸ سال و بیشتر (۱۵ امتیاز)</option>
+        <label for="new-work">سابقه کار مرتبط با شغل انتخابی در ۱۰ سال قبل از دعوت:</label>
+        <select id="new-work">
+            <option value="0">کمتر از ۲۴ ماه یا شغل غیرمرتبط — ۰ امتیاز</option>
+            <option value="20">حداقل ۲۴ ماه در شغل سطح مهارتی ۱ — ۲۰ امتیاز</option>
+            <option value="10">حداقل ۲۴ ماه در شغل سطح مهارتی ۲ — ۱۰ امتیاز</option>
+        </select>
+
+        <div class="occupation-links">
+            <a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list" target="_blank" rel="noopener">
+                مشاهده فهرست رسمی مشاغل و کدهای ANZSCO در سایت اداره مهاجرت
+            </a>
+            <a href="https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations" target="_blank" rel="noopener">
+                مشاهده توضیحات رسمی سطوح مهارتی ۱ و ۲ در طبقه‌بندی ANZSCO
+            </a>
+        </div>
+    </div>
+
+    <div class="section">
+        <label for="australian-study">تحصیل در استرالیا:</label>
+        <select id="australian-study">
+            <option value="0">شرایط تحصیل در استرالیا را ندارم — ۰ امتیاز</option>
+            <option value="5">شرایط تحصیل در استرالیا را دارم — ۵ امتیاز</option>
+        </select>
+
+        <label for="regional-study">تحصیل و زندگی در منطقهٔ تعیین‌شده:</label>
+        <select id="regional-study">
+            <option value="0">شرایط تحصیل منطقه‌ای را ندارم — ۰ امتیاز</option>
+            <option value="5">شرایط تحصیل منطقه‌ای را دارم — ۵ امتیاز</option>
         </select>
     </div>
 
     <div class="section">
-        <h3>امتیازات وضعیت تأهل و همسر (Partner and Marital Status)</h3>
-        <label for="marital-status">وضعیت تأهل شما:</label>
+        <h3>امتیاز همسر یا وضعیت تأهل</h3>
+        <label for="marital-status">شرایط همسر:</label>
         <select id="marital-status">
-            <option value="0">انتخاب کنید</option>
-            <option value="10">مجرد هستم (۱۰ امتیاز)</option>
-            <option value="10">متأهل - همسر متقاضی اخذ همین ویزا باشد و صلاحیت سن، زبان و سابقه کار را داشته باشد (۱۰ امتیاز)</option>
-            <option value="5">متأهل - همسر متقاضی اخذ همین ویزا باشد و دانش زبان در لول Competent داشته باشد (۵ امتیاز)</option>
-            <option value="0">متأهل - همسر من متقاضی ویزا نیست یا واجد شرایط بالا نیست.</option>
+            <option value="20">مجرد یا همسر شهروند/مقیم دائم استرالیا — ۲۰ امتیاز</option>
+            <option value="20">همسر دارای دکترا و Superior English — ۲۰ امتیاز</option>
+            <option value="15">همسر دارای دکترا و Proficient English — ۱۵ امتیاز</option>
+            <option value="10">همسر دارای دکترا — ۱۰ امتیاز</option>
+            <option value="15">همسر دارای کارشناسی یا بالاتر و Superior English — ۱۵ امتیاز</option>
+            <option value="10">همسر دارای کارشناسی یا بالاتر و Proficient English — ۱۰ امتیاز</option>
+            <option value="5">همسر دارای کارشناسی یا بالاتر — ۵ امتیاز</option>
+            <option value="10">همسر دارای Superior English — ۱۰ امتیاز</option>
+            <option value="5">همسر دارای Proficient English — ۵ امتیاز</option>
+            <option value="0">همسر فاقد شرایط بالا — ۰ امتیاز</option>
         </select>
+    </div>
+
+    <div class="section">
+        <h3>نامزدی ایالتی یا اسپانسر منطقه‌ای</h3>
+        <label for="nomination-group">گروه ایالت یا قلمرو:</label>
+        <select id="nomination-group">
+            <option value="0">هنوز گروه ایالت اعلام نشده — ۰ امتیاز</option>
+            <option value="5">گروه ۱ — ۵ امتیاز</option>
+            <option value="10">گروه ۲ — ۱۰ امتیاز</option>
+            <option value="15">گروه ۳ — ۱۵ امتیاز</option>
+            <option value="20">گروه ۴ — ۲۰ امتیاز</option>
+            <option value="25">گروه ۵ — ۲۵ امتیاز</option>
+        </select>
+    </div>
+
+    <div class="notice">
+        <strong>امتیاز مهارت‌های اولویت‌دار:</strong>
+        امتیاز این بخش در قانون جدید ۵۰ است، اما فهرست مشاغل و معیار اجرایی آن هنوز اعلام نشده است؛ بنابراین فعلاً در محاسبه صفر در نظر گرفته می‌شود.
     </div>
 
     <button onclick="calculatePoints()">محاسبه امتیاز نهایی</button>
@@ -225,54 +276,50 @@
     <div id="result">
         <h2>امتیاز کل شما: <span style="font-size: 0.7em; color: #888;">(محاسبه توسط Aus_Plus)</span></h2>
         <div id="total-score">۰</div>
-        <div id="visa-491-score" class="visa-scores">
-            <div class="visa-score-row"><strong>ویزای ۱۸۹ (مستقل ماهر):</strong> امتیاز پایه شما</div>
-            <div class="visa-score-row"><strong>ویزای ۱۹۰ (اسپانسر ایالتی):</strong> امتیاز پایه + ۵ امتیاز</div>
-            <div class="visa-score-row"><strong>ویزای ۴۹۱ (اسپانسر منطقه‌ای):</strong> امتیاز پایه + ۱۵ امتیاز</div>
-        </div>
+        <div id="visa-scores" class="visa-scores"></div>
     </div>
 
-    <div class="footer">
-        طراحی و توسعه توسط <span>Aus_Plus</span>
-    </div>
-
+    <div class="footer">طراحی و توسعه توسط <span>Aus_Plus</span></div>
 </div>
 
 <script>
     function calculatePoints() {
-        // دریافت مقادیر از فرم
-        const agePoints = parseInt(document.getElementById('age').value);
-        const englishPoints = parseInt(document.getElementById('english').value);
-        const naatiPoints = parseInt(document.getElementById('naati').value);
-        const qualificationPoints = parseInt(document.getElementById('qualification').value);
-        const experiencePoints = parseInt(document.getElementById('experience').value);
-        const maritalStatusPoints = parseInt(document.getElementById('marital-status').value);
+        const age = parseInt(document.getElementById('age').value) || 0;
+        const english = parseInt(document.getElementById('english').value) || 0;
+        const naati = parseInt(document.getElementById('naati').value) || 0;
+        const qualification = parseInt(document.getElementById('qualification').value) || 0;
+        const work = parseInt(document.getElementById('new-work').value) || 0;
+        const australianStudy = parseInt(document.getElementById('australian-study').value) || 0;
+        const regionalStudy = parseInt(document.getElementById('regional-study').value) || 0;
+        const partner = parseInt(document.getElementById('marital-status').value) || 0;
+        const nomination = parseInt(document.getElementById('nomination-group').value) || 0;
 
-        // محاسبه امتیاز پایه؛ مدرک معتبر NAATI پنج امتیاز اضافه می‌کند.
-        let totalPoints = agePoints + englishPoints + naatiPoints + qualificationPoints + experiencePoints + maritalStatusPoints;
+        const total189 = age + english + naati + qualification + work + australianStudy + partner;
+        const total190 = total189 + nomination + regionalStudy;
+        const total491 = total189 + nomination + regionalStudy;
 
-        // نمایش امتیاز کل
-        document.getElementById('total-score').innerText = totalPoints;
-
-        const total190 = totalPoints + 5;
-        const total491 = totalPoints + 15;
-
-        document.getElementById('visa-491-score').innerHTML = `
-            <div class="visa-score-row"><strong>ویزای ۱۸۹ (مستقل ماهر):</strong> ${totalPoints} امتیاز</div>
-            <div class="visa-score-row"><strong>ویزای ۱۹۰ (اسپانسر ایالتی):</strong> ${total190} امتیاز <span>(۵ امتیاز اضافه)</span></div>
-            <div class="visa-score-row"><strong>ویزای ۴۹۱ (اسپانسر منطقه‌ای):</strong> ${total491} امتیاز <span>(۱۵ امتیاز اضافه)</span></div>
+        document.getElementById('total-score').innerText = total189;
+        document.getElementById('visa-scores').innerHTML = `
+            <div class="visa-score-row">
+                <strong>ویزای ۱۸۹ (مستقل ماهر):</strong>
+                ${total189} امتیاز
+            </div>
+            <div class="visa-score-row">
+                <strong>ویزای ۱۹۰ (اسپانسر ایالتی):</strong>
+                ${total190} امتیاز
+            </div>
+            <div class="visa-score-row">
+                <strong>ویزای ۴۹۱ (اسپانسر منطقه‌ای):</strong>
+                ${total491} امتیاز
+            </div>
         `;
 
-        // نمایش پیام راهنما (اختیاری)
-        if (totalPoints < 65) {
-            alert("امتیاز شما کمتر از حداقل ۶۵ است. لطفا گزینه‌های افزایش امتیاز را بررسی کنید.");
-        } else if (totalPoints >= 85) {
-            alert("امتیاز شما بسیار رقابتی است. شانس بالایی برای دعوت‌نامه دارید.");
-        } else if (totalPoints >= 65) {
-            alert("امتیاز شما قابل قبول است. رقابت برای دریافت دعوت‌نامه در این بازه بالاست.");
+        if (total189 < 65) {
+            alert('امتیاز شما کمتر از حداقل فعلی ۶۵ است. حدنصاب نهایی آزمون جدید هنوز اعلام نشده است.');
+        } else {
+            alert('امتیاز شما محاسبه شد. نتیجه نهایی به شرایط و قوانین زمان دعوت و درخواست بستگی دارد.');
         }
     }
 </script>
-
 </body>
 </html>

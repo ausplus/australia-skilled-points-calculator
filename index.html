@@ -99,6 +99,18 @@
             border: 1px solid #91d5ff;
         }
         .occupation-links a:hover { background: #d4efff; }
+        .state-link {
+            display: inline-block;
+            margin: 4px 0 0 4px;
+            padding: 7px 9px;
+            border-radius: 5px;
+            background: #f0f7ff;
+            color: #0052cc;
+            text-decoration: none;
+            border: 1px solid #b7dff2;
+            font-size: 0.92em;
+        }
+        .state-link:hover { background: #e0efff; }
         label {
             display: block;
             margin-bottom: 8px;
@@ -205,7 +217,7 @@
     </div>
 
     <div class="section">
-        <label for="new-work">سابقه کار مرتبط با شغل انتخابی در ۱۰ سال قبل از دعوت:</label>
+        <label for="new-work">سابقه کار مرتبط با شغل انتخابی:</label>
         <select id="new-work">
             <option value="0">کمتر از ۲۴ ماه یا شغل غیرمرتبط — ۰ امتیاز</option>
             <option value="20">حداقل ۲۴ ماه در شغل سطح مهارتی ۱ — ۲۰ امتیاز</option>
@@ -213,12 +225,8 @@
         </select>
 
         <div class="occupation-links">
-            <a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skill-occupation-list" target="_blank" rel="noopener">
-                مشاهده فهرست رسمی مشاغل و کدهای ANZSCO در سایت اداره مهاجرت
-            </a>
-            <a href="https://www.abs.gov.au/statistics/classifications/anzsco-australian-and-new-zealand-standard-classification-occupations" target="_blank" rel="noopener">
-                مشاهده توضیحات رسمی سطوح مهارتی ۱ و ۲ در طبقه‌بندی ANZSCO
-            </a>
+            <a href="occupations-level-1.html">فهرست مشاغل سطح مهارتی ۱</a>
+            <a href="occupations-level-2.html">فهرست مشاغل سطح مهارتی ۲</a>
         </div>
     </div>
 
@@ -264,6 +272,9 @@
             <option value="20">گروه ۴ — ۲۰ امتیاز</option>
             <option value="25">گروه ۵ — ۲۵ امتیاز</option>
         </select>
+        <div class="occupation-links">
+            <a href="state-nomination.html">لینک رسمی نامزدی هر ایالت و قلمرو</a>
+        </div>
     </div>
 
     <div class="notice">
